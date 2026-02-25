@@ -27,9 +27,9 @@ include_directories(
 add_library(color_names SHARED
   src/color_names.cpp
 )
-ament_target_dependencies(color_names
-  rclcpp
-  std_msgs
+target_link_libraries(color_names
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
 )
 ament_export_targets(export_color_names HAS_LIBRARY_TARGET)
 ament_export_libraries(color_names)
@@ -37,11 +37,11 @@ ament_export_libraries(color_names)
 add_executable(view_all
   src/view_all.cpp
 )
-target_link_libraries(view_all color_names)
-ament_target_dependencies(view_all
+target_link_libraries(view_all
+  color_names
   rclcpp
-  std_msgs
-  visualization_msgs
+  ${std_msgs_TARGETS}
+  ${visualization_msgs_TARGETS}
 )
 
 install(TARGETS
